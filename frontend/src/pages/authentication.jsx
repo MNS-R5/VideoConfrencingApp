@@ -12,13 +12,14 @@ import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { AuthContext } from "../contexts/AuthContext";
 
+/* ================= THEME ================= */
 const theme = createTheme({
   palette: {
     mode: "dark",
     primary: { main: "#6366f1" },
     background: {
       default: "#0b0d17",
-      paper: "rgba(255,255,255,0.06)",
+      paper: "transparent",
     },
   },
   shape: { borderRadius: 20 },
@@ -38,6 +39,7 @@ export default function Authentication() {
   const handleAuth = async (e) => {
     e.preventDefault();
     setError("");
+
     try {
       if (formState === 0) {
         await handleLogin(username, password);
@@ -60,7 +62,7 @@ export default function Authentication() {
       <CssBaseline />
 
       <Grid container sx={{ height: "100vh" }}>
-        {/* LEFT – PREMIUM HERO */}
+        {/* ================= LEFT HERO ================= */}
         <Grid
           item
           xs={false}
@@ -72,13 +74,12 @@ export default function Authentication() {
             overflow: "hidden",
           }}
         >
-          {/* Animated Glow */}
           <Box
             sx={{
               position: "absolute",
               inset: 0,
               background:
-                "linear-gradient(120deg, rgba(99,102,241,0.3), transparent)",
+                "linear-gradient(120deg, rgba(99,102,241,0.35), transparent)",
               animation: "pulse 6s infinite alternate",
             }}
           />
@@ -104,7 +105,6 @@ export default function Authentication() {
               </Typography>
             </Box>
 
-            {/* Floating Feature Pills */}
             <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
               {["HD Video", "Live Chat", "Screen Share", "Secure"].map(
                 (item) => (
@@ -115,8 +115,7 @@ export default function Authentication() {
                       py: 1,
                       borderRadius: 999,
                       background: "rgba(255,255,255,0.12)",
-                      backdropFilter: "blur(8px)",
-                      fontSize: 14,
+                      backdropFilter: "blur(10px)",
                       transition: "0.3s",
                       "&:hover": {
                         transform: "translateY(-4px)",
@@ -136,7 +135,7 @@ export default function Authentication() {
           </Box>
         </Grid>
 
-        {/* RIGHT – GLASS AUTH CARD */}
+        {/* ================= RIGHT AUTH ================= */}
         <Grid item xs={12} md={5} component={Paper} elevation={0}>
           <div
             className="h-full flex items-center justify-center"
@@ -150,89 +149,94 @@ export default function Authentication() {
             <form
               onSubmit={handleAuth}
               className="relative w-full max-w-[360px] mx-4 p-8 rounded-2xl 
-              bg-white/70 backdrop-blur-xl 
-              shadow-[0_20px_50px_rgba(0,0,0,0.15)]
+              bg-white/10 backdrop-blur-xl
+              shadow-[0_20px_50px_rgba(0,0,0,0.35)]
               transition-all duration-300 hover:-translate-y-1"
-              style={{
-                position: "relative",
-                background:
-                  "radial-gradient(circle at top left, #6366f1, #0b0d17 60%)",
-                overflow: "hidden",
-              }}
             >
-              {/* Glow Border */}
-              <div className="absolute inset-0 rounded-2xl border border-indigo-400/20 pointer-events-none" />
+              {/* GLOW BACKGROUND */}
+              <div
+                className="absolute inset-0 rounded-2xl 
+              bg-gradient-to-br from-indigo-500/30 to-purple-500/20 
+              pointer-events-none z-0"
+              />
 
-              <div className="text-center mb-6">
-                <Avatar className="mx-auto mb-3 bg-indigo-500 shadow-lg">
-                  <LockOutlinedIcon />
-                </Avatar>
-                <h2 className="text-2xl font-bold text-gray-800">
-                  {formState === 0 ? "Welcome Back" : "Create Account"}
-                </h2>
-                <p className="text-sm text-gray-500">
-                  {formState === 0
-                    ? "Login to your workspace"
-                    : "Start your video journey"}
+              {/* CONTENT */}
+              <div className="relative z-10 text-white">
+                <div className="text-center mb-6">
+                  <Avatar className="mx-auto mb-3 bg-indigo-500 shadow-lg">
+                    <LockOutlinedIcon />
+                  </Avatar>
+
+                  <h2 className="text-2xl font-bold">
+                    {formState === 0 ? "Welcome Back" : "Create Account"}
+                  </h2>
+                  <p className="text-sm opacity-80">
+                    {formState === 0
+                      ? "Login to your workspace"
+                      : "Start your video journey"}
+                  </p>
+                </div>
+
+                {formState === 1 && (
+                  <Input
+                    placeholder="Full Name"
+                    value={name}
+                    onChange={setName}
+                  />
+                )}
+
+                <Input
+                  placeholder="Username"
+                  value={username}
+                  onChange={setUsername}
+                />
+
+                <Input
+                  placeholder="Password"
+                  type="password"
+                  value={password}
+                  onChange={setPassword}
+                />
+
+                {error && (
+                  <p className="text-red-400 text-xs text-center mt-2">
+                    {error}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  className="w-full mt-5 py-2.5 rounded-xl font-semibold
+                  bg-gradient-to-r from-indigo-500 to-purple-500
+                  hover:shadow-xl hover:scale-[1.02] transition"
+                >
+                  {formState === 0 ? "Log In" : "Sign Up"}
+                </button>
+
+                <p className="text-center mt-5 text-sm opacity-80">
+                  {formState === 0 ? (
+                    <>
+                      New here?{" "}
+                      <span
+                        className="text-indigo-400 cursor-pointer font-medium"
+                        onClick={() => setFormState(1)}
+                      >
+                        Create account
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      Already a member?{" "}
+                      <span
+                        className="text-indigo-400 cursor-pointer font-medium"
+                        onClick={() => setFormState(0)}
+                      >
+                        Login
+                      </span>
+                    </>
+                  )}
                 </p>
               </div>
-
-              {formState === 1 && (
-                <Input
-                  placeholder="Full Name"
-                  value={name}
-                  onChange={setName}
-                />
-              )}
-
-              <Input
-                placeholder="Username"
-                value={username}
-                onChange={setUsername}
-              />
-              <Input
-                placeholder="Password"
-                type="password"
-                value={password}
-                onChange={setPassword}
-              />
-
-              {error && (
-                <p className="text-red-500 text-xs text-center mt-2">{error}</p>
-              )}
-
-              <button
-                type="submit"
-                className="w-full mt-5 py-2.5 rounded-xl text-white font-semibold
-                bg-gradient-to-r from-indigo-500 to-purple-500
-                hover:shadow-xl hover:scale-[1.02] transition"
-              >
-                {formState === 0 ? "Log In" : "Sign Up"}
-              </button>
-
-              <p className="text-center mt-5 text-sm">
-                {formState === 0 ? (
-                  <>
-                    New here?{" "}
-                    <span
-                      className="text-indigo-600 cursor-pointer font-medium"
-                      onClick={() => setFormState(1)}
-                    >
-                      Create account
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    Already a member?{" "}
-                    <span
-                      className="text-indigo-600 cursor-pointer font-medium"
-                      onClick={() => setFormState(0)}
-                    >
-                      Login
-                    </span>
-                  </>
-                )}
-              </p>
             </form>
           </div>
         </Grid>
@@ -248,7 +252,7 @@ export default function Authentication() {
   );
 }
 
-/* Reusable Input */
+/* ================= REUSABLE INPUT ================= */
 function Input({ placeholder, value, onChange, type = "text" }) {
   return (
     <div className="mt-3">
@@ -257,9 +261,11 @@ function Input({ placeholder, value, onChange, type = "text" }) {
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full px-4 py-2.5 rounded-xl border border-gray-300
-        focus:ring-2 focus:ring-indigo-400 focus:outline-none
-        transition bg-white"
+        className="w-full px-4 py-2.5 rounded-xl
+        bg-white/20 text-white placeholder-white/60
+        border border-white/20
+        focus:ring-2 focus:ring-indigo-400 outline-none
+        transition"
       />
     </div>
   );
